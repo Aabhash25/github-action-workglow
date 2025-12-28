@@ -1,0 +1,13 @@
+name: learn-github-actions # name  of the workflow
+run-name: ${{ github.actor }} is learning Github actioins #  run-name , this makes each run easier to identify
+on: [push] # this workflow runs on every push
+jobs: # a workflow contains one or more jobs
+  check-bats-version: # job name , job runs in parallel by default
+    runs-on: ubuntu-latest # runs on github-hosted ubuntu linux vm
+    steps: # each job has steps, executed from top to bottom
+      - uses: actions/checkout@v5 # downloads you repo code into the runner
+      - uses: actions/setup-node@v4 # sets up node js with versionb 20
+        with:
+          node-version: "20"
+      - run: npm install -g bats # installl bats  ( Bash Automated Testing System)
+      - run: bats -v # chack bats version
